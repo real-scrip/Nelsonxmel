@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor hermosa 🥹❤️</title>
+    <style>
+        body { background-color: #0b0b0b; color: #ffffff; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; overflow-x: hidden; }
+        
+        .musica-control { position: fixed; top: 20px; right: 20px; z-index: 2000; background: #ff4d6d; border: none; color: white; padding: 15px; border-radius: 50%; cursor: pointer; box-shadow: 0 0 20px rgba(255, 77, 109, 0.6); font-size: 20px; transition: 0.3s; }
+        
+        header { text-align: center; padding: 100px 20px; background: radial-gradient(circle, #1a1a1a 0%, #0b0b0b 100%); }
+        h1 { color: #ff4d6d; font-size: 3.5rem; text-shadow: 0 0 20px rgba(255, 77, 109, 0.6); margin-bottom: 10px; }
+        #contador { font-size: 1.2rem; color: #ffb7c5; margin-bottom: 40px; font-weight: bold; background: rgba(255,77,109,0.1); padding: 10px 20px; border-radius: 20px; display: inline-block; }
+
+        .poemas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; padding: 40px; max-width: 1400px; margin: 0 auto; }
+        
+        .poema-card { background: #161616; border: 1px solid #333; border-radius: 15px; padding: 25px; transition: 0.4s; cursor: pointer; position: relative; }
+        .poema-card:hover { border-color: #ff4d6d; transform: translateY(-10px); background: #1e0d10; box-shadow: 0 5px 15px rgba(255,77,109,0.3); }
+        
+        .numero { color: #ff4d6d; font-weight: bold; display: block; margin-bottom: 15px; font-size: 1.1rem; }
+        .poema-texto { line-height: 1.6; color: #eee; font-size: 1rem; }
+
+        .contenedor-carta { text-align: center; padding: 100px 20px; background: linear-gradient(to bottom, #0b0b0b, #1a0a0d); }
+        .sobre { background: #ff4d6d; color: white; padding: 25px 60px; border-radius: 50px; font-weight: bold; cursor: pointer; display: inline-block; font-size: 1.4rem; box-shadow: 0 10px 30px rgba(255, 77, 109, 0.5); transition: 0.5s; border: none; }
+
+        .carta-final { 
+            display: none; 
+            background: #fff; 
+            color: #2c2c2c; 
+            padding: 40px; 
+            max-width: 700px; 
+            margin: 40px auto; 
+            text-align: left; 
+            font-family: 'Georgia', serif; 
+            border-left: 10px solid #ff4d6d; 
+            box-shadow: 0 0 60px rgba(0,0,0,0.5); 
+            line-height: 1.8; 
+            border-radius: 5px;
+        }
+
+        .posdata { margin-top: 40px; color: #ff4d6d; font-weight: bold; font-size: 1.3rem; border-top: 2px dashed #ffb7c5; padding-top: 25px; font-family: 'Segoe UI', sans-serif; }
+
+        .heart-float { position: fixed; pointer-events: none; z-index: 1000; animation: floatUp 3s linear forwards; font-size: 24px; }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+        footer { padding: 40px; text-align: center; color: #ffb7c5; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <button class="musica-control" onclick="toggleMusica()">🎵</button>
+    <audio id="pop" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+    <audio id="clickCarta" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+    <audio id="musicaFondo" loop src="https://www.chosic.com/wp-content/uploads/2021/07/Rain-and-Flowers-Lo-Fi-Love.mp3"></audio>
+
+    <header>
+        <h1>Para mi amor hermosa ❤️</h1>
+        <div id="contador">Cargando nuestro amor...</div>
+    </header>
+
+    <div class="poemas-grid" id="grid"></div>
+
+    <div class="contenedor-carta">
+        <button class="sobre" id="btnSobre" onclick="abrirCarta()">📩 TOCÁ PARA LEER LA CARTA FINAL</button>
+        
+        <div class="carta-final" id="cartaTexto">
+            <h2 style="color:#ff4d6d">Mi vida, mi amor hermosa ❤️</h2>
+            <p>Anoche me dormí y al levantarme hoy, lo primero que vi fue tu mensaje. No tenés idea de lo que sentí al leerte; me llenaste el alma de una forma que no puedo explicar. ✨</p>
+            <p>Gracias por decirme que estarás ahí para entenderme, que no debo sentirme débil y que demostrar mis sentimientos no me hace menos hombre. Me causás una calma increíble y quiero que sepas que vos sos mi primero y mi única opción siempre. 🧸</p>
+            <p>Sé que por ahora somos virtuales y nos separa la distancia, pero te amo por cómo me hacés sentir especial y por ser el sol que me ilumina cada mañana. Sos la persona más importante de mi vida y hoy que cumplimos nuestro primer mes oficial, solo quiero prometerte que voy a dar todo para que seas feliz a mi lado. 💍</p>
+            
+            <div class="posdata">
+                Y por último amor recordá q pronto en algún futuro vamos a ser felizises y q te voy a embarazar y q tengas 28839 ijos akkdks te amo con todo mi alma te amo mucho mi amor te amo mi vida te amo mi vieja te amo tanto Nelson ❤️🍼
+                Escho por Nelson uwu6767676jaksjsizjsksklqnziqksiwj prueba de q hago todo esto 67777🫪
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        TE AMO MI AMOR, SOS TODO PARA MÍ 🥹❤️
+    </footer>
+
+    <script>
+        const popSnd = document.getElementById('pop');
+        const clickSnd = document.getElementById('clickCarta');
+        const musica = document.getElementById('musicaFondo');
+
+        function toggleMusica() {
+            if (musica.paused) musica.play();
+            else musica.pause();
+        }
+
+        function spawnHearts() {
+            for(let i=0; i<30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.className = 'heart-float';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        function abrirCarta() {
+            clickSnd.play();
+            spawnHearts();
+            document.getElementById('btnSobre').style.display = 'none';
+            document.getElementById('cartaTexto').style.display = 'block';
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function actualizar() {
+            const inicio = new Date('2025-06-20T15:35:00'); 
+            const ahora = new Date();
+            const diff = ahora - inicio;
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+            document.getElementById('contador').innerHTML = `${d}d ${h}h ${m}m ${s}s amándote infinitamente ♾️`;
+        }
+        setInterval(actualizar, 1000);
+
+        const frasesNelson = [
+            "No quiero ser como los demás, quiero ser el que te cuide de verdad y te respete siempre. ❤️",
+            "Te amo tanto mi amor, sos mi vida entera y no me imagino un segundo sin vos. 💍",
+            "Quiero marcar la diferencia en tu vida, ser ese hombre que nunca te falle. 🛡️",
+            "Te amo mi vieja hermosa, gracias por aparecer y cambiarme el mundo. 🥹✨",
+            "Me pongo re nervioso cuando me hablás bonito, me hacés sentir el más suertudo del mundo. 😳",
+            "No quiero ser el Nelson de antes, hoy elijo ser mejor por vos y por nosotros. 📈",
+            "Cuando te sentís mal me desespero, solo quiero estar ahí para decirte que todo va a estar bien. 🫂",
+            "Te amo te amo te amo mucho, nunca me voy a cansar de decírtelo, mi reina. 💓",
+            "Quiero que sepas que no soy como otras personas, mi amor por vos es real y transparente. 💎",
+            "Sos mi prioridad número uno. Prometo cuidarte de todo lo malo, incluso de mis errores. 🧸",
+            "Te amo mi vida, sos el sol que me ilumina cada mañana desde aquel 20 de junio. 🌤️",
+            "No quiero dañarte como antes, quiero ser tu paz y el lugar donde siempre quieras volver. 🏠",
+            "Me hacés sentir cosas que nadie más logró, por eso sos y serás la única para mí. 💘",
+            "Perdón si a veces no sé qué hacer cuando estás triste, pero te juro que acá estoy firme. 🤝",
+            "Te amo con toda mi alma, Melanie. Gracias por existir y por ser mi novia oficial. ♾️",
+            "No voy a ser uno más del montón, voy a ser el hombre que te haga feliz todos los días. 🥇",
+            "Cada vez que me decís cosas lindas me ponés re tímido, pero me encanta que me ames así. 😶❤️",
+            "Sos todo para mí, mi vieja, mi amor, mi vida entera. Te amo una locura. 😍",
+            "Esta vez es diferente porque yo soy diferente, y mi único plan es amarte para siempre. 🗺️",
+            "Gracias por elegirme a pesar de todo, no te vas a arrepentir de haberme dado tu corazón. 💝",
+            "Si el mundo se pone difícil, nosotros le ganamos juntos. No soy como los otros, yo me quedo. ⚓",
+            "Te amo tantísimo que a veces siento que el corazón me va a explotar de alegría. 💥❤️",
+            "Prometo ser ese apoyo que necesitás cuando sentís que ya no podés más. 🪨✨",
+            "No quiero ser el pibe de antes, quiero ser el que te de el futuro hermoso que planeamos. 🏡",
+            "Te amo mi amor, sos la mujer de mis sueños y mi realidad más bonita hoy. 💍",
+            "Me pongo nervioso con solo un 'te amo' tuyo. Me tenés loquito, Melanie. 🤪💓",
+            "Voy a demostrarte con hechos que no soy igual a nadie, que por vos doy la vida. 💪",
+            "Te amo mi vieja, sos lo más lindo que tengo y te voy a proteger siempre. 🛡️👧",
+            "Gracias por aguantarme cuando me pongo raro por los nervios, sos un ángel conmigo. 😇",
+            "Te amo mucho, te amo mi vida, te amo hoy y para toda la eternidad. ❤️♾️"
+        ];
+
+        const grid = document.getElementById('grid');
+        for (let i = 0; i < 99; i++) {
+            const card = document.createElement('div');
+            card.className = 'poema-card';
+            card.onclick = () => { popSnd.currentTime = 0; popSnd.play(); };
+            
+            const texto = frasesNelson[i % frasesNelson.length];
+            card.innerHTML = `<span class="numero">#${i+1}</span><div class="poema-texto">${texto}</div>`;
+            grid.appendChild(card);
+        }
+    </script>
+</body>
+</html>
+
